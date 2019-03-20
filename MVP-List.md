@@ -19,4 +19,4 @@ Conbrite, an Eventbrite clone, is an event management and ticketing website that
 ### 6. Bookmark Events (04/03/2019, 1 day)
 * Logged in users can bookmark events
 * Logged in users can see their registered events
-7. Production README (04/03/2018, 0.5 days)
+### 7. Production README (04/03/2018, 0.5 days)
