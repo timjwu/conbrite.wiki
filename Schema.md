@@ -23,17 +23,21 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `title`               | string    | not null, indexed              |
-| `address`              | string   | not null          |
-| `location_id`        | integer  | not null ,indexed, foreign key                 |
+| `title`               | string    | not null, indexed             |
+| `description`              | text   | not null                      |
+| `type`              | string   | not null                      |
+| `address`              | string   | not null                      |
+| `start_date`              | datetime   | not null                      |
+| `end_date`              | datetime   | not null                      |
+| `location_id`        | integer  | not null ,indexed, foreign key  |
 | `category_id`        | integer   | not null, indexed, foreign key |
 | `organizer_id`       | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `organizer_id` references `users`
-+ 'category_id' references 'categories'
-+ 'location_id' references 'locations'
++ `category_id` references `categories`
++ `location_id` references `locations`
 + index on `organizer_id`
 + index on `title`
 + index on `location_id`
@@ -46,15 +50,79 @@
 | `city`              | string   |          |
 | `state`              | string   |      |
 | `country`              | string   |          |
-| `zip_code`        | integer   | not null         |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `chirp_id`        | integer   | not null, indexed, foreign key |             
+| `zip_code`        | integer   | not null         |        
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`  
-+ `chirp_id` references `chirps`
-+ index on `[:chirp_id, :user_id], unique: true`
-+ index on `:user_id, unique: true`
+## `categories`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `name`               | string    | not null, indexed              |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
 
-// We don't need a separate index for `chirp_id` because the first index adds it for us.
++ index on `name`
+
+## `tickets`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `price`               | float    | not null           |
+| `type`              | string   | not null                      |
+| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `registrant_id`        | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `event_id` references `events`
++ `registrant_id` references `users`
++ index on `event_id`
++ index on `registrant_id`
+
+## Joins Table
+
+## `user_events`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `registrant_id`               | integer    | not null, indexed, foreign key           |
+| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `event_id` references `events`
++ `registrant_id` references `users`
++ index on `event_id`
++ index on `registrant_id`
+
+## `likes`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `user_id`               | integer    | not null, indexed, foreign key           |
+| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `event_id` references `events`
++ `user_id` references `user`
++ index on `event_id`
++ index on `user_id`
+
+## `follow_events`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `user_id`               | integer    | not null, indexed, foreign key           |
+| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `event_id` references `events`
++ `user_id` references `users`
++ index on `event_id`
++ index on `user_id`
+
+
+
