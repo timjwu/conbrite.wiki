@@ -7,8 +7,9 @@ Conbrite, an Eventbrite clone, is an event management and ticketing website that
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (creating chirps & likes)
 ### 3. Events (03/29/2019, 2 days)
-* Users can search for events based on location or category
-* Users can use the map to find events at certain location
+* Users can search for events based on location
+* Users can search for events based on category
+* Users can use the map to find events at a certain location
 * Logged in users can CRUD events
 ### 4. Registration / Tickets (03/31/2019, 2 days)
 * Logged in users can register for an event
