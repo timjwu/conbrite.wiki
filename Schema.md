@@ -119,7 +119,7 @@
 
 + `event_id` references `events`
 + `category_id` references `categories`
-+ index on [:category_id, :event_id], unique: true
++ index on [`category_id`, `event_id`], unique: true
 
 
 
