@@ -39,7 +39,7 @@
 + index on `location_id`
 + index on `category_id`
   
-## `location`
+## `locations`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
