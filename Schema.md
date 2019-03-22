@@ -4,13 +4,9 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `name`            | string    | not null,                 |
+| `first_name`      | string    | not null                  |
+| `last_name`       | string    | not null                  |
 | `email`           | string    | not null, indexed, unique |
-| `phone_number`    | string    | not null                  | 
-| `company_id`      | integer   |                           | 
-| `job_title`       | string    |                           |       
-| `website`         | string    |                           |
-| `address`         | string    | not null                  |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
@@ -23,18 +19,18 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `title`               | string    | not null, indexed             |
-| `description`              | text   | not null                      |
-| `type`              | string   | not null                      |
-| `address`              | string   | not null                      |
-| `start_date`              | datetime   | not null                      |
-| `end_date`              | datetime   | not null                      |
-| `location_id`        | integer  | not null ,indexed, foreign key  |
+| `title`              | string    | not null, indexed              |
+| `description`        | text      | not null                       |
+| `address`            | string    | not null                       |
+| `image_url`          | string    | not null                       |
+| `start_date`         | datetime  | not null                       |
+| `end_date`           | datetime  | not null                       |
+| `location_id`        | integer   | not null, indexed, foreign key |
 | `category_id`        | integer   | not null, indexed, foreign key |
 | `organizer_id`       | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
-
+   
 + `organizer_id` references `users`
 + `category_id` references `categories`
 + `location_id` references `locations`
@@ -47,10 +43,10 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `city`              | string   |          |
-| `state`              | string   |      |
-| `country`              | string   |          |
-| `zip_code`        | integer   | not null         |        
+| `city`            | string    | not null                       |
+| `state`           | string    | not null                       |
+| `country`         | string    | not null                       |
+| `zip_code`        | integer   | not null                       |        
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
@@ -68,13 +64,14 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `price`               | float    | not null           |
-| `type`              | string   | not null                      |
-| `event_id`        | integer  | not null ,indexed, foreign key                 |
-| `registrant_id`        | integer   | not null, indexed, foreign key |
+| `price`              | float     | not null                       |
+| `type`               | string    | not null                       |
+| `event_id`           | integer   | not null, indexed, foreign key |
+| `registrant_id`      | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
+`type` example: free, paid, donation
 + `event_id` references `events`
 + `registrant_id` references `users`
 + index on `event_id`
@@ -86,8 +83,8 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `registrant_id`               | integer    | not null, indexed, foreign key           |
-| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `registrant_id`      | integer   | not null, indexed, foreign key |
+| `event_id`           | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -96,26 +93,12 @@
 + index on `event_id`
 + index on `registrant_id`
 
-## `likes`
+## `bookmarks`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `user_id`               | integer    | not null, indexed, foreign key           |
-| `event_id`        | integer  | not null ,indexed, foreign key                 |
-| `created_at`         | datetime  | not null                       |
-| `updated_at`         | datetime  | not null                       |
-
-+ `event_id` references `events`
-+ `user_id` references `user`
-+ index on `event_id`
-+ index on `user_id`
-
-## `follow_events`
-| column name          | data type | details                        |
-|:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `user_id`               | integer    | not null, indexed, foreign key           |
-| `event_id`        | integer  | not null ,indexed, foreign key                 |
+| `user_id`            | integer   | not null, indexed, foreign key |
+| `event_id`           | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -123,6 +106,20 @@
 + `user_id` references `users`
 + index on `event_id`
 + index on `user_id`
+
+## `category_events`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `category_id`        | integer   | not null, indexed, foreign key |
+| `event_id`           | integer   | not null ,indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `event_id` references `events`
++ `category_id` references `categories`
++ index on `event_id`
++ index on `category_id`
 
 
 
