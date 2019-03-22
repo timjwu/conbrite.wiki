@@ -7,7 +7,7 @@
 | `first_name`      | string    | not null                  |
 | `last_name`       | string    | not null                  |
 | `email`           | string    | not null, indexed, unique |
-| `image_url`       | string    |                           |
+| `image_url`       | string    | not null                  |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
@@ -59,7 +59,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
-+ index on `name`
++ index on `name, unique: true`
 
 ## `tickets`
 | column name          | data type | details                        |
@@ -119,7 +119,7 @@
 
 + `event_id` references `events`
 + `category_id` references `categories`
-+ index on [`category_id`, `event_id`], unique: true
++ index on `[category_id, event_id], unique: true`
 
 
 
