@@ -112,15 +112,15 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `category_id`        | integer   | not null, indexed, foreign key |
-| `event_id`           | integer   | not null ,indexed, foreign key |
+| `category_id`        | integer   | not null, foreign key |
+| `event_id`           | integer   | not null, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `event_id` references `events`
 + `category_id` references `categories`
-+ index on `event_id`
-+ index on `category_id`
++ index on [:category_id, :event_id], unique: true
+
 
 
 
