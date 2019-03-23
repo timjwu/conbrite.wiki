@@ -10,7 +10,9 @@
         description: "NY gaming convention"
         locationId: [1],
         category_id: [3, 4],
-        organizer_id: [11]
+        organizer_id: [11],
+        date_created: 03/23/2019,
+        tickets_sold: 200
       },
       2: {
         id: 2,
@@ -18,7 +20,9 @@
         description: "Another gaming convention"
         locationId: [2],
         category_id: [3, 4],
-        organizer_id: [25]
+        organizer_id: [25],
+        date_created: 03/22/2019,
+        tickets_sold: 400
       },
     },
     users: {
