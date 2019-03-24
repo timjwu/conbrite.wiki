@@ -7,22 +7,26 @@
 ## API Endpoints
 
 ### `users`
-+ `GET /api/users` - returns the user information of displayed chirps and for the User Search feature
++ `GET /api/users` - returns the user information of registered events, bookmarked events,  
 + `POST /api/users` - sign up
++ `PATCH /api/users/:id` - edit user information 
++ `DELETE /api/uers/:id` - delete user
 
 ### `session`
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
 
-### `chirps`
-+ `GET /api/chirps` - returns relevant chirps (filtered by `data`/`params`)
-+ `GET /api/chirps/:id` - returns chirp
-+ `POST /api/chirps` - creates a chirp
-+ `PATCH /api/chirps/:id` - edit a chirp
-+ `DELETE /api/chirps/:id` - remove a chirp
+### `events`
++ `GET /api/events` - returns events 
++ `GET /api/events/:id` - returns event information
++ `POST /api/events` - creates an event
++ `PATCH /api/events/:id` - edit event
++ `DELETE /api/events/:id` - remove event
 
-### `likes`
-+ `POST /api/chirps/:chirp_id/likes` - like a chirp
-+ `DELETE /api/chirps/:chirp_id/likes` - unlike a chirp
+### `bookmarks`
++ `POST /api/bookmarks` - User bookmarks event
++ `DELETE /api/bookmarks` - remove bookmark
 
-Note: likes does not include a `GET` route because we will have these routes render the `api/chirps/show.json.jbuilder` view. See [Sample State](sample-state).
+### `category_events`
++ `POST /api/category_events` - add category to event
++ `DELETE /api/category_events` - remove category from event
