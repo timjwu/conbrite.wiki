@@ -14,7 +14,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
 + `/`
   + `Splash`
 + `/browse`
-  + 'EventIndex`
+  + `EventIndex`
     + `EventIndexItem` 
 + `/login`
   + `SessionForm`
@@ -24,24 +24,24 @@ The following routes, defined in `App`, will render components between `NavBar` 
   + `CreateEventForm`
 + `/event/:eventId`
   + `EventShow`
-+ `/event/:eventId/tickets
++ `/event/:eventId/tickets`
   + `TicketForm`
 + `/users/:userId`
   + `UserIndex`
     + `TicketsIndex` Show registered events
     + `BookmarksIndex` Show liked events
     + `FollowingIndex` to be done later
-+ `/users/:userId/settings
++ `/users/:userId/settings`
   + `UserSettingsForm` Account settings
-+ `/users/:userId/myevents
++ `/users/:userId/myevents`
   + `MyEventsIndex` Events created by current user
-+ `/users/:userId/myevents/:eventId/edit
++ `/users/:userId/myevents/:eventId/edit`
   + `EditEventForm` 
-+ `/users/:userId/profile
++ `/users/:userId/profile`
   + `OrganizerForm` Settings for organizer profile
-+ `/organizer/:userId
++ `/organizer/:userId`
   + `OrganizerEventsIndex` Different from user profile. This is what others see
 
 ## BONUS
-+ `/users/:userId/myevents/:eventId/manage
++ `/users/:userId/myevents/:eventId/manage`
   + `ManageEventForm`
