@@ -41,5 +41,7 @@ Conbrite, an Eventbrite clone, is an event management and ticketing website that
 * Registered users can upvote or downvote previous event
 ### 14. Payment
 * Implement payment for tickets
-### 14. Refund
+### 15. Refund
 * Registered users can submit refund form before event
+### 16. Follows
+* Users can follow other organizers
