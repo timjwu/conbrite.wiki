@@ -30,7 +30,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
   + `UserIndex`
     + `TicketsIndex` Show registered events
     + `BookmarksIndex` Show liked events
-    + `FollowingIndex` to be done later
+
 + `/users/:userId/settings`
   + `UserSettingsForm` Account settings
 + `/users/:userId/myevents`
@@ -45,3 +45,6 @@ The following routes, defined in `App`, will render components between `NavBar` 
 ## BONUS
 + `/users/:userId/myevents/:eventId/manage`
   + `ManageEventForm`
++ `/users/:userId`
+  + `UserIndex`
+    + `FollowingIndex` to be done later
