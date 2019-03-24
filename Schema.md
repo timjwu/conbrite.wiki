@@ -121,18 +121,7 @@
 + `category_id` references `categories`
 + index on `[category_id, event_id], unique: true`
 
-## `follows`
-| column name          | data type | details                        |
-|:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `follower_id`        | integer   | not null, foreign key          |
-| `following_id`            | integer   | not null, foreign key          |
-| `created_at`         | datetime  | not null                       |
-| `updated_at`         | datetime  | not null                       |
 
-+ `following_id` references `users`
-+ `follower_id` references `users`
-+ index on `[user_id, follower_id], unique: true`
 
 
 
