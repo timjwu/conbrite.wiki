@@ -3,27 +3,45 @@ Our components are organized as follows:
 + `Root`
   + `App`
     + `NavBar`
-    + (main component goes here)
+    + `Events`
+    + `Session`
+    + `Users`
+    + `Tickets`
     + `Footer`
 
 The following routes, defined in `App`, will render components between `NavBar` and `Footer`.
 
 + `/`
   + `Splash`
++ `/browse`
+  + 'EventIndex`
+    + `EventIndexItem` 
 + `/login`
   + `SessionForm`
 + `/signup`
   + `SessionForm`
-+ `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
++ `/create`
+  + `CreateEventForm`
++ `/event/:eventId`
+  + `EventShow`
++ `/event/:eventId/tickets
+  + `TicketForm`
 + `/users/:userId`
-  + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+  + `UserIndex`
+    + `TicketsIndex` Show registered events
+    + `BookmarksIndex` Show liked events
+    + `FollowingIndex` to be done later
++ `/users/:userId/settings
+  + `UserSettingsForm` Account settings
++ `/users/:userId/myevents
+  + `MyEventsIndex` Events created by current user
++ `/users/:userId/myevents/:eventId/edit
+  + `EditEventForm` 
++ `/users/:userId/profile
+  + `OrganizerForm` Settings for organizer profile
++ `/organizer/:userId
+  + `OrganizerEventsIndex` Different from user profile. This is what others see
+
+## BONUS
++ `/users/:userId/myevents/:eventId/manage
+  + `ManageEventForm`
