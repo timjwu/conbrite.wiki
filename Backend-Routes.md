@@ -27,7 +27,7 @@
 
 ### `locations`
 + `POST /api/locations` - add location
-+ `PATCH` /api/locations/:id` - edit location
++ `PATCH /api/locations/:id` - edit location
 + `DELETE /api/locations/:id` - remove location
 
 ### `bookmarks`
