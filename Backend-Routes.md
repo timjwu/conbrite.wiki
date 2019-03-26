@@ -10,7 +10,7 @@
 + `GET /api/users` - returns the user information of registered events, bookmarked events,  
 + `POST /api/users` - sign up
 + `PATCH /api/users/:id` - edit user information 
-+ `DELETE /api/uers/:id` - delete user
++ `DELETE /api/users/:id` - delete user
 
 ### `session`
 + `POST /api/session` - log in
@@ -25,8 +25,8 @@
 
 ### `bookmarks`
 + `POST /api/bookmarks` - User bookmarks event
-+ `DELETE /api/bookmarks` - remove bookmark
++ `DELETE /api/bookmarks/:id` - remove bookmark
 
 ### `category_events`
 + `POST /api/category_events` - add category to event
-+ `DELETE /api/category_events` - remove category from event
++ `DELETE /api/category_events/:id` - remove category from event
