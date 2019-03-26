@@ -22,6 +22,8 @@
 + `POST /api/events` - creates an event
 + `PATCH /api/events/:id` - edit event
 + `DELETE /api/events/:id` - remove event
++ `POST /api/events/:id/tickets/` - add ticket to event
++ `DELETE /api/events/:id/tickets/:id` - delete ticket from event
 
 ### `bookmarks`
 + `POST /api/bookmarks` - User bookmarks event
