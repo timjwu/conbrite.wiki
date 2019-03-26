@@ -25,6 +25,11 @@
 + `POST /api/events/:id/tickets/` - add ticket to event
 + `DELETE /api/events/:id/tickets/:id` - delete ticket from event
 
+### `locations`
++ `POST /api/locations` - add location
++ `PATCH` /api/locations/:id` - edit location
++ `DELETE /api/locations/:id` - remove location
+
 ### `bookmarks`
 + `POST /api/bookmarks` - User bookmarks event
 + `DELETE /api/bookmarks/:id` - remove bookmark
