@@ -26,6 +26,7 @@
 | `image_url`          | string    | not null                       |
 | `start_date`         | datetime  | not null                       |
 | `end_date`           | datetime  | not null                       |
+| `max_tickets`        | integer   | not null                       |
 | `location_id`        | integer   | not null, indexed, foreign key |
 | `category_id`        | integer   | not null, indexed, foreign key |
 | `organizer_id`       | integer   | not null, indexed, foreign key |
